@@ -3,16 +3,7 @@ from math import log
 
 import pandas as pd
 
-cwd = os.getcwd()
-
-print("Current working directory: {0}".format(cwd))
-
-print("os.getcwd() returns an object of type {0}".format(type(cwd)))
-
-# copy the filepath
-os.chdir(r"/Users/umangsharma/quantitative-research-task")
-
-df = pd.read_csv("loan_data.csv")
+df = pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)), "loan_data.csv"))
 
 x = df["default"].to_list()
 y = df["fico_score"].to_list()
@@ -27,7 +18,8 @@ for i in range(n):
     default[y[i] - 300] += x[i]
     total[y[i] - 300] += 1
 
-for i in range(0, 551):
+# prefix sums; start at 1 so index 0 doesn't read default[-1] (the end of the list)
+for i in range(1, 551):
     default[i] += default[i - 1]
     total[i] += total[i - 1]
 

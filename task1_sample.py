@@ -1,32 +1,24 @@
-import os
-
-cwd = os.getcwd()
-
-print("Current working directory: {0}".format(cwd))
-
-print ("os.getcwd() returns an object of type {0}".format(type(cwd)))
-
-# copy the filepath
-os.chdir ("________")
-
 # let's jump into task 1
 
 import pandas as pd
 import numpy as np
 from matplotlib import pyplot as plt
 from datetime import date, timedelta
+from pathlib import Path
+
+HERE = Path(__file__).parent   # data files sit next to this script
 
 date_time = ["10-2020", "11-2020", "12-2020"]
 date_time = pd.to_datetime(date_time)
 data = [1, 2, 3]
 
-df = pd.read_csv('natural_gas_data.csv', parse_dates=['Dates'])
+df = pd.read_csv(HERE / 'natural_gas_data.csv', parse_dates=['Dates'], date_format='%m/%d/%y')
 prices = df['Prices'].values
 dates = df['Dates'].values
 
 # plot prices against dates
 fig, ax = plt.subplots()
-ax.plot_date(dates, prices, '-')
+ax.plot(dates, prices, '-')
 ax.set_xlabel('Date')
 ax.set_ylabel('Price')
 ax.set_title('Natural Gas Prices')
