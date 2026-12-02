@@ -13,3 +13,20 @@ Completed a job simulation focused on quantitative research, credit risk analysi
 
 ### Skills & Concepts
 `Python` `Quantitative Research` `Credit Risk Modeling` `Probability of Default (PD)` `Dynamic Programming` `Data Analysis` `Financial Analytics` `Predictive Modeling`
+
+### The tasks
+
+| Task | My work | Reference answer | What it does |
+|---|---|---|---|
+| 1. Natural gas prices | [natural_gas_data.ipynb](natural_gas_data.ipynb) | [task1_sample.py](task1_sample.py) | fits a linear trend plus a yearly sine to monthly prices (Oct 2020 – Sep 2024), so a price can be estimated for any date and extrapolated a year ahead |
+| 2. Storage contract pricing | [task_2_contracts.ipynb](task_2_contracts.ipynb) | | values a gas storage contract from injection and withdrawal dates, volumes, storage and injection costs |
+| 3. Probability of default | [task_3_.ipynb](task_3_.ipynb) | [task3_solution.py](task3_solution.py) | logistic regression on debt-to-income, payment-to-income, credit lines, years employed and FICO; expected loss = PD × (1 − recovery) × exposure |
+| 4. FICO bucketing | [task_4_solution.ipynb](task_4_solution.ipynb) | [task4_solution.py](task4_solution.py) | dynamic programming over FICO scores to pick 10 buckets that maximise the log-likelihood of the observed defaults |
+
+The reference scripts run from any directory:
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install pandas numpy scikit-learn matplotlib
+.venv/bin/python task3_solution.py   # coefficients, error rate 0.37%, AUC 0.99 (in-sample)
+.venv/bin/python task4_solution.py   # log-likelihood -4217.82, boundaries 850 753 752 732 696 649 611 580 552 520 300
+```

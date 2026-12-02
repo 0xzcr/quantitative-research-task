@@ -1,11 +1,13 @@
 # Task 3 – Example Answer with Python Code
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from sklearn import metrics
 from sklearn.linear_model import LogisticRegression
 
 # Read in loan data from a CSV file
-df = pd.read_csv("loan_data.csv")
+df = pd.read_csv(Path(__file__).parent / "loan_data.csv")
 
 # Define the variable features
 features = [
